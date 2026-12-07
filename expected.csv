@@ -1,0 +1,16 @@
+id,should_answer,expected_docs,key_facts
+1,true,01,20
+2,true,01,5;31 March
+3,true,02,2
+4,true,03,Tuesday;Thursday
+5,true,04,21
+6,true,05,30
+7,true,06,24 hours
+8,true,07,"400,000"
+9,true,08,10
+10,true,09,declare;Compliance
+11,true,04;05,"80,000;Finance"
+12,true,07;01,"150,000;daily rate"
+13,false,,
+14,false,,
+15,false,,
