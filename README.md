@@ -78,16 +78,6 @@ Grading uses `expected.csv`, an answer key written by reading the policies: `sho
 
 Run the offline tests (no API key needed) with `go test ./...`.
 
-## Results
-
-| Measure | Count |
-|---|---|
-| Correct answers | 12 / 12 |
-| Correct refusals | 3 / 3 |
-| Failures (partially_correct, incorrect, wrong_refusal, missed_refusal) | 0 |
-
-Failures and why: none in the final run (the first run's failure is described below). Summary: all 12 answerable questions were answered with the right document cited, and all 3 unanswerable ones (pension, dog, stock options) were refused. The first run had one failure: question 12 stated the 50% repayment rule but never calculated the amount owed (NGN 150,000), and two answers contained citation tags inside the answer text. I changed the prompt to ask for the final amount when a question asks what is owed, and to keep citations out of the answer text, then re-ran. The counts above are from that second run. Only one run was done after the change, so a different run could vary slightly.
-
 ## Known limitations
 
 - Only top-level numbered sections are indexed. Text before the first `## N.` heading in a file is skipped (the service logs a warning if any exists).
@@ -107,3 +97,13 @@ service_test.go  offline tests
 policies/        the policy .md files
 test_questions.csv, expected.csv, results.csv
 ```
+
+## Results
+
+| Measure | Count |
+|---|---|
+| Correct answers | 12 / 12 |
+| Correct refusals | 3 / 3 |
+| Failures (partially_correct, incorrect, wrong_refusal, missed_refusal) | 0 |
+
+Failures and why: none in the final run (the first run's failure is described below). Summary: all 12 answerable questions were answered with the right document cited, and all 3 unanswerable ones (pension, dog, stock options) were refused. The first run had one failure: question 12 stated the 50% repayment rule but never calculated the amount owed (NGN 150,000), and two answers contained citation tags inside the answer text. I changed the prompt to ask for the final amount when a question asks what is owed, and to keep citations out of the answer text, then re-ran. The counts above are from that second run. Only one run was done after the change, so a different run could vary slightly.
